@@ -1,0 +1,412 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #ffffff;
+  background-color: #0a0a0a;
+  background-image: url("Why Attribution Is All That Should Matter in Digital Marketing _ Entrepreneur.jpeg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+/* Navbar */
+header {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 1.5rem;
+}
+
+nav ul li {
+  margin: 0 1.5rem;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00f7ff;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  margin: 0.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: #00f7ff;
+  color: #0a0a0a;
+}
+
+.btn.secondary {
+  border: 2px solid #00f7ff;
+  color: #ffffff;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px #00f7ff;
+}
+
+/* Sections */
+section {
+  padding: 5rem 2rem;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #00f7ff;
+}
+
+.about-content,
+.skills-grid,
+.education-grid,
+.certifications-grid,
+.projects-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-content {
+  background: rgba(0, 31, 63, 0.8);
+  padding: 2rem;
+  border-radius: 10px;
+}
+
+.about-text {
+  font-size: 1.1rem;
+}
+
+.skills-grid,
+.education-grid,
+.certifications-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.skill-card,
+.education-card,
+.certification-card,
+.project-card {
+  background: rgba(0, 31, 63, 0.8);
+  padding: 2rem;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover,
+.education-card:hover,
+.certification-card:hover,
+.project-card:hover {
+  transform: translateY(-10px);
+}
+
+.skill-card h3,
+.education-card h3,
+.certification-card h3,
+.project-card h3 {
+  color: #00f7ff;
+  margin-bottom: 1rem;
+}
+
+/* Contact */
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(0, 31, 63, 0.8);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.contact-info p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+.contact-info a {
+  color: #00f7ff;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav ul li {
+    margin: 0.5rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+  }
+
+  section {
+    padding: 3rem 1rem;
+  }
+
+  .skills-grid,
+  .education-grid,
+  .certifications-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Certifications */
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  height: 200px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.flip-card-front {
+  background-color: rgba(0, 31, 63, 0.8);
+  color: #00f7ff;
+}
+
+.flip-card-back {
+  background-color: #00f7ff;
+  color: #0a0a0a;
+  transform: rotateY(180deg);
+}
+
+.flip-card-front h3,
+.flip-card-back p {
+  margin: 0.5rem 0;
+}
+
+/* Education */
+.education-container {
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+.education-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(0, 31, 63, 0.8);
+  color: #ffffff;
+  border: 2px solid #00f7ff;
+}
+
+.education-table th,
+.education-table td {
+  padding: 1rem;
+  text-align: left;
+  border: 1px solid #00f7ff;
+}
+
+.education-table th {
+  background-color: rgba(0, 247, 255, 0.2);
+  color: #00f7ff;
+  font-weight: bold;
+}
+
+.education-table tr:nth-child(even) {
+  background-color: rgba(0, 247, 255, 0.05);
+}
+
+.education-table tr:hover {
+  background-color: rgba(0, 247, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .education-table {
+    font-size: 0.9rem;
+  }
+
+  .education-table th,
+  .education-table td {
+    padding: 0.5rem;
+  }
+}
+
+/* Feedback */
+.feedback-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(0, 31, 63, 0.8);
+  padding: 2rem;
+  border-radius: 10px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: #00f7ff;
+  font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.5rem;
+  border: 1px solid #00f7ff;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  box-shadow: 0 0 5px #00f7ff;
+}
+
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.feedback-form button {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .feedback-container {
+    padding: 1rem;
+  }
+}
